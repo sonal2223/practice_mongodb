@@ -402,3 +402,316 @@ CompanyDB> db.Employee.find()
     person_age: 26
   }
 ]
+----------------------------------------------------------------------------------------------------------------------------------
+db.Employee.updateOne(
+|   {Name:"sakshi kumbhar"},
+|   {$currentDate:{Created:true}}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.Employee.find()
+[
+  { _id: ObjectId('6b363aeaae16041be7a49393'), Name: 'siddhi patil' },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49394'),
+    Name: 'sakshi kumbhar',
+    Department: 'Development',
+    Skills: [ 'JS', 'Java' ],
+    Created: ISODate('2026-12-31T15:51:54.527Z'),
+    person_age: 70
+  },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49395'),
+    Name: 'shweta kumbhar',
+    City: 'palus',
+    Department: 'Sales',
+    Skills: [ 'HTML', 'CSS' ],
+    Created: ISODate('2026-12-31T11:22:18.075Z'),
+    person_age: 26
+  }
+]
+------------------------------------------------------------------------------------------------------------------------------
+CompanyDB> db.Employee.updateOne(
+|   { Name: "sakshi kumbhar" },
+|   { $push: { Skills: "React" } }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.Employee.find()
+[
+  { _id: ObjectId('6b363aeaae16041be7a49393'), Name: 'siddhi patil' },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49394'),
+    Name: 'sakshi kumbhar',
+    Department: 'Development',
+    Skills: [ 'JS', 'Java', 'React' ],
+    Created: ISODate('2026-12-31T15:51:54.527Z'),
+    person_age: 70
+  },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49395'),
+    Name: 'shweta kumbhar',
+    City: 'palus',
+    Department: 'Sales',
+    Skills: [ 'HTML', 'CSS' ],
+    Created: ISODate('2026-12-31T11:22:18.075Z'),
+    person_age: 26
+  }
+]
+---------------------------------------------------------------------------------------------------------------------------------
+CompanyDB> db.Employee.updateOne(
+|   {Name:"sakshi kumbhar"},
+|   {$push:{Skills:{$each:["CSS","Communication"]}}}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.Employee.find()
+[
+  { _id: ObjectId('6b363aeaae16041be7a49393'), Name: 'siddhi patil' },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49394'),
+    Name: 'sakshi kumbhar',
+    Department: 'Development',
+    Skills: [ 'JS', 'Java', 'React', 'CSS', 'Communication' ],
+    Created: ISODate('2026-12-31T15:51:54.527Z'),
+    person_age: 70
+  },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49395'),
+    Name: 'shweta kumbhar',
+    City: 'palus',
+    Department: 'Sales',
+    Skills: [ 'HTML', 'CSS' ],
+    Created: ISODate('2026-12-31T11:22:18.075Z'),
+    person_age: 26
+  }
+]
+-------------------------------------------------------------------------------------------------------------------------------
+db.Employee.updateOne(
+|   {Name:"sakshi kumbhar"},
+|   {$pop:{Skills:1}}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.Employee.find()
+[
+  { _id: ObjectId('6b363aeaae16041be7a49393'), Name: 'siddhi patil' },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49394'),
+    Name: 'sakshi kumbhar',
+    Department: 'Development',
+    Skills: [ 'JS', 'Java', 'React', 'CSS' ],
+    Created: ISODate('2026-12-31T15:51:54.527Z'),
+    person_age: 70
+  },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49395'),
+    Name: 'shweta kumbhar',
+    City: 'palus',
+    Department: 'Sales',
+    Skills: [ 'HTML', 'CSS' ],
+    Created: ISODate('2026-12-31T11:22:18.075Z'),
+    person_age: 26
+  }
+]
+------------------------------------------------------------------------------------------------------------------------------
+db.Employee.updateOne(
+|   { Name: "sakshi kumbhar" },
+|   { $pull: { Skills: "Java" } }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.Employee.find()
+[
+  { _id: ObjectId('6b363aeaae16041be7a49393'), Name: 'siddhi patil' },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49394'),
+    Name: 'sakshi kumbhar',
+    Department: 'Development',
+    Skills: [ 'JS', 'React', 'CSS' ],
+    Created: ISODate('2026-12-31T15:51:54.527Z'),
+    person_age: 70
+  },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49395'),
+    Name: 'shweta kumbhar',
+    City: 'palus',
+    Department: 'Sales',
+    Skills: [ 'HTML', 'CSS' ],
+    Created: ISODate('2026-12-31T11:22:18.075Z'),
+    person_age: 26
+  }
+]
+-----------------------------------------------------------------------------------------------------------------------------
+db.Employee.updateOne(
+|   {Name:"sakshi kumbhar"},
+|   {$pull:{Skills:{$in:["JS","CSS"]}}}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.Employee.find()
+[
+  { _id: ObjectId('6b363aeaae16041be7a49393'), Name: 'siddhi patil' },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49394'),
+    Name: 'sakshi kumbhar',
+    Department: 'Development',
+    Skills: [ 'React' ],
+    Created: ISODate('2026-12-31T15:51:54.527Z'),
+    person_age: 70
+  },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49395'),
+    Name: 'shweta kumbhar',
+    City: 'palus',
+    Department: 'Sales',
+    Skills: [ 'HTML', 'CSS' ],
+    Created: ISODate('2026-12-31T11:22:18.075Z'),
+    person_age: 26
+  }
+]
+---------------------------------------------------------------------------------------------------------------------------
+db.Employee.updateOne(
+|   {Name:"samruddhi kumbhar"},
+|   {$pull:{Skills:{$in:["JS","CSS"]}}},
+|   {upsert:true}
+| )
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b368c772cca3a1e89b81b78'),
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 1
+}
+CompanyDB> db.Employee.find()
+[
+  { _id: ObjectId('6b363aeaae16041be7a49393'), Name: 'siddhi patil' },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49394'),
+    Name: 'sakshi kumbhar',
+    Department: 'Development',
+    Skills: [ 'React' ],
+    Created: ISODate('2026-12-31T15:51:54.527Z'),
+    person_age: 70
+  },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49395'),
+    Name: 'shweta kumbhar',
+    City: 'palus',
+    Department: 'Sales',
+    Skills: [ 'HTML', 'CSS' ],
+    Created: ISODate('2026-12-31T11:22:18.075Z'),
+    person_age: 26
+  },
+  {
+    _id: ObjectId('6b368c772cca3a1e89b81b78'),
+    Name: 'samruddhi kumbhar'
+  }
+]
+
+-----------------------------------------------------------------------------------------------------------------
+
+CompanyDB> db.Employee.updateOne(
+|   {Name:"sakshi kumbhar"},
+|   {$pull:{Skills:{$in:["JS","CSS"]}}},
+|   {upsert:true}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+CompanyDB> db.Employee.find()
+[
+  { _id: ObjectId('6b363aeaae16041be7a49393'), Name: 'siddhi patil' },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49394'),
+    Name: 'sakshi kumbhar',
+    Department: 'Development',
+    Skills: [ 'React' ],
+    Created: ISODate('2026-12-31T15:51:54.527Z'),
+    person_age: 70
+  },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49395'),
+    Name: 'shweta kumbhar',
+    City: 'palus',
+    Department: 'Sales',
+    Skills: [ 'HTML', 'CSS' ],
+    Created: ISODate('2026-12-31T11:22:18.075Z'),
+    person_age: 26
+  },
+  {
+    _id: ObjectId('6b368c772cca3a1e89b81b78'),
+    Name: 'samruddhi kumbhar'
+  }
+]
+CompanyDB> db.Employee.updateOne(
+|   {Name:"sakshi kumbhar"},
+|   {$push:{Skills:"CSS"}},
+|   {upsert:true}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.Employee.find()
+[
+  { _id: ObjectId('6b363aeaae16041be7a49393'), Name: 'siddhi patil' },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49394'),
+    Name: 'sakshi kumbhar',
+    Department: 'Development',
+    Skills: [ 'React', 'CSS' ],
+    Created: ISODate('2026-12-31T15:51:54.527Z'),
+    person_age: 70
+  },
+  {
+    _id: ObjectId('6b363aeaae16041be7a49395'),
+    Name: 'shweta kumbhar',
+    City: 'palus',
+    Department: 'Sales',
+    Skills: [ 'HTML', 'CSS' ],
+    Created: ISODate('2026-12-31T11:22:18.075Z'),
+    person_age: 26
+  },
+  {
+    _id: ObjectId('6b368c772cca3a1e89b81b78'),
+    Name: 'samruddhi kumbhar'
+  }
+]
