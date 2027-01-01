@@ -1,0 +1,172 @@
+db.operatorStudents.find().sort({ 
+|     marks: -1
+|  });
+[
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a084'),
+    name: 'Neha',
+    city: 'Mumbai',
+    department: 'IT',
+    marks: 95,
+    salary: 60000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a089'),
+    name: 'Rohit',
+    city: 'Nashik',
+    department: 'IT',
+    marks: 92,
+    salary: 55000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a081'),
+    name: 'Rahul',
+    city: 'Mumbai',
+    department: 'IT',
+    marks: 90,
+    salary: 50000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a086'),
+    name: 'Sneha',
+    city: 'Pune',
+    department: 'IT',
+    marks: 88,
+    salary: 45000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a080'),
+    name: 'Sonal',
+    city: 'Pune',
+    department: 'IT',
+    marks: 85,
+    salary: 40000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a088'),
+    name: 'Pooja',
+    city: 'Mumbai',
+    department: 'HR',
+    marks: 80,
+    salary: 38000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a082'),
+    name: 'Priya',
+    city: 'Pune',
+    department: 'HR',
+    marks: 75,
+    salary: 35000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a085'),
+    name: 'Akash',
+    city: 'Nashik',
+    department: 'Finance',
+    marks: 70,
+    salary: 32000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a087'),
+    name: 'Karan',
+    city: 'Delhi',
+    department: 'Finance',
+    marks: 65,
+    salary: 28000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a083'),
+    name: 'Amit',
+    city: 'Delhi',
+    department: 'HR',
+    marks: 60,
+    salary: 30000
+  }
+]
+
+
+schoolDB> db.operatorStudents.find().sort({ 
+|     marks: 1
+|  });
+[
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a083'),
+    name: 'Amit',
+    city: 'Delhi',
+    department: 'HR',
+    marks: 60,
+    salary: 30000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a087'),
+    name: 'Karan',
+    city: 'Delhi',
+    department: 'Finance',
+    marks: 65,
+    salary: 28000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a085'),
+    name: 'Akash',
+    city: 'Nashik',
+    department: 'Finance',
+    marks: 70,
+    salary: 32000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a082'),
+    name: 'Priya',
+    city: 'Pune',
+    department: 'HR',
+    marks: 75,
+    salary: 35000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a088'),
+    name: 'Pooja',
+    city: 'Mumbai',
+    department: 'HR',
+    marks: 80,
+    salary: 38000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a080'),
+    name: 'Sonal',
+    city: 'Pune',
+    department: 'IT',
+    marks: 85,
+    salary: 40000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a086'),
+    name: 'Sneha',
+    city: 'Pune',
+    department: 'IT',
+    marks: 88,
+    salary: 45000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a081'),
+    name: 'Rahul',
+    city: 'Mumbai',
+    department: 'IT',
+    marks: 90,
+    salary: 50000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a089'),
+    name: 'Rohit',
+    city: 'Nashik',
+    department: 'IT',
+    marks: 92,
+    salary: 55000
+  },
+  {
+    _id: ObjectId('6b3786141dc2c70d3058a084'),
+    name: 'Neha',
+    city: 'Mumbai',
+    department: 'IT',
+    marks: 95,
+    salary: 60000
+  }
+]
